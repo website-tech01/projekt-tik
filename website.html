@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projekt TIK - Teknologjia</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:#0f172a;color:white}
+
+header{padding:60px 20px;text-align:center;background:linear-gradient(135deg,#1e3a8a,#06b6d4)}
+
+nav{display:flex;justify-content:center;gap:20px;background:#020617;padding:15px;position:sticky;top:0}
+nav a{color:white;cursor:pointer;font-weight:600}
+
+section{display:none;padding:40px}
+section.active{display:block}
+
+.hero{text-align:center}
+.btn{margin-top:10px;padding:10px 20px;border:none;background:#06b6d4;color:white;border-radius:20px;cursor:pointer}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:#1e293b;padding:20px;border-radius:12px;transition:0.3s}
+.card:hover{transform:translateY(-8px)}
+
+footer{text-align:center;padding:20px;background:#020617}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Projekt TIK</h1>
+  <p>Teknologjia dhe Interneti</p>
+</header>
+
+<nav>
+  <a onclick="show('home')">Kryefaqja</a>
+  <a onclick="show('info')">Informacion</a>
+  <a onclick="show('quiz')">Quiz</a>
+  <a onclick="show('contact')">Kontakt</a>
+</nav>
+
+<section id="home" class="active hero">
+  <h2>Mirësevini në projektin tim</h2>
+  <p>Kjo faqe është krijuar për lëndën TIK</p>
+  <button class="btn" onclick="alert('Projekt nga nxënësi 😊')">Info</button>
+</section>
+
+<section id="info">
+  <h2>Çfarë është Teknologjia?</h2>
+  <div class="grid">
+    <div class="card">Teknologjia është përdorimi i mjeteve për të zgjidhur probleme.</div>
+    <div class="card">Interneti lidh njerëzit në gjithë botën.</div>
+    <div class="card">Programimi krijon aplikacione dhe website.</div>
+  </div>
+</section>
+
+<section id="quiz">
+  <h2>Quiz i Teknologjisë</h2>
+
+  <p>1. Çfarë do të thotë HTML?</p>
+  <button class="btn" onclick="checkQ1('a')">Hyper Trainer Marking Language</button>
+  <button class="btn" onclick="checkQ1('b')">Hyper Text Markup Language</button>
+  <button class="btn" onclick="checkQ1('c')">High Text Machine Language</button>
+  <p id="r1"></p>
+
+  <br>
+
+  <p>2. Cili është funksioni i JavaScript?</p>
+  <button class="btn" onclick="checkQ2('a')">Dizajni i faqes</button>
+  <button class="btn" onclick="checkQ2('b')">Bën faqen interaktive</button>
+  <button class="btn" onclick="checkQ2('c')">Menaxhon internetin</button>
+  <p id="r2"></p>
+
+  <br>
+
+  <p>3. Sa është 5 × 6 ?</p>
+  <button class="btn" onclick="checkQ3(25)">25</button>
+  <button class="btn" onclick="checkQ3(30)">30</button>
+  <button class="btn" onclick="checkQ3(35)">35</button>
+  <p id="r3"></p>
+</section>
+
+<section id="contact">
+  <h2>Kontakt</h2>
+  <input placeholder="Emri" id="name"><br><br>
+  <textarea placeholder="Mesazhi" id="msg"></textarea><br>
+  <button class="btn" onclick="send()">Dërgo</button>
+</section>
+
+<footer>
+  <p>Projekt TIK © 2026</p>
+</footer>
+
+<script>
+function show(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function checkQ1(ans){
+  document.getElementById('r1').innerHTML = (ans==='b') ? 'Saktë ✅' : 'Gabim ❌';
+}
+
+function checkQ2(ans){
+  document.getElementById('r2').innerHTML = (ans==='b') ? 'Saktë ✅' : 'Gabim ❌';
+}
+
+function checkQ3(ans){
+  document.getElementById('r3').innerHTML = (ans===30) ? 'Saktë ✅' : 'Gabim ❌';
+}
+
+function send(){
+  let name=document.getElementById('name').value;
+  let msg=document.getElementById('msg').value;
+  if(name && msg){
+    alert("Mesazhi u dërgua!");
+  }else{
+    alert("Plotëso fushat!");
+  }
+}
+</script>
+
+</body>
+</html>
